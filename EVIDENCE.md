@@ -16,10 +16,15 @@ submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
 
-- Starting commit: b12a8644876cc3417899586daa258bd6c9656c0f
-- Reused lab files, tests and examples: calculator.py, test_calculator.py, README.md, check.sh
-- Feature branch and PR: name: feature_branch, URL : https://github.com/Splatraw/calculator/tree/feature_branch, PR file: evidence/Stage_1_evidence_PR.pdf
-- Self-review: New files have been created and pushed to github tests still pass succesfully.
+- Starting commit:
+b12a8644876cc3417899586daa258bd6c9656c0f
+- Reused lab files, tests and examples:
+calculator.py, test_calculator.py, README.md, check.sh
+- Feature branch and PR: name:
+feature_branch, URL : https://github.com/Splatraw/calculator/tree/feature_branch,
+PR file: evidence/Stage_1_evidence_PR.pdf
+- Self-review:
+New files have been created and pushed to github tests still pass succesfully.
 
 ## 2. Test failure, diagnosis and fix
 
@@ -49,10 +54,16 @@ Added test for Zero division, then fixed code to check for zero division in calc
 
 - Common check script:
 ./check.sh
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Prerequisites and hook installation:
+Requires python3 with pytest installed.
+- Blocked commit attempt:
+evidence/hook_failing_commit.txt
+- Permitted commit after the fix:
+evidence/Hook_successful_commit.png
+hash: 904633619b1e31152b65bdff30aa88e9bbbe7b42
+- Hook limitations and independent CI checks:
+Hooks are not shared with clones due to not being tracked with Git.
+Independant CI checks ensures other contributers without a hook cannot commit faulty code.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
