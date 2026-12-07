@@ -16,3 +16,8 @@ Requires python 3 for run.sh
 ## Test
 Run: ./check.sh
 The five test results should all be PASSED with an exit status of 0.
+
+## Acceptance criteria of batch calculator
+Operation must be either: add, subtract, multiply or divide.
+Values must be numbers.
+Checks errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.

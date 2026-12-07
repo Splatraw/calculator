@@ -17,26 +17,38 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: b12a8644876cc3417899586daa258bd6c9656c0f
-- Reused lab files, tests and examples: [identify and acknowledge]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Reused lab files, tests and examples: calculator.py, test_calculator.py, README.md, check.sh
+- Feature branch and PR: name: feature_branch, URL : https://github.com/Splatraw/calculator/tree/feature_branch, PR file: evidence/Stage_1_evidence_PR.pdf
+- Self-review: New files have been created and pushed to github tests still pass succesfully.
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test:
+R1, R5, file:test_calculator function:test_divide_zero
+- Expected result and actual failure:
+should return "ERROR" for zero division test, Instead code fails due to ZeroDivisionError
+- Before/fix commits:
+6f873a0ab0b1a4a577b68a86330e9c8f2403f897,
+474403556aa9278506c83fd962e2c00b467d85b9
+- Failing/passing local runs:
+command:./check.sh,
+fail path:evidence/Issue_zero_divide.png,
+passing path:evidence/Fixed_zero_divide.png
+- Failing/passing CI runs:
+URL: https://github.com/Splatraw/calculator/pull/5,
+File: evidence/Stage_2_evidence_PR.pdf
+- CI diagnosis:
+Triggered by push on github
+- Cause and implementation fix:
+Added test for Zero division, then fixed code to check for zero division in calculator.py
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
+- Common check script:
+./check.sh
 - Prerequisites and hook installation: [commands or README reference]
 - Blocked commit attempt: [short transcript, base commit and working-tree state]
 - Permitted commit after the fix: [short transcript and resulting hash]
