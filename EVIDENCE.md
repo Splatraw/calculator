@@ -18,11 +18,15 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit:
 b12a8644876cc3417899586daa258bd6c9656c0f
+
 - Reused lab files, tests and examples:
 calculator.py, test_calculator.py, README.md, check.sh
+
 - Feature branch and PR: name:
-feature_branch, URL : https://github.com/Splatraw/calculator/tree/feature_branch,
+feature_branch,
+URL : https://github.com/Splatraw/calculator/tree/feature_branch,
 PR file: evidence/Stage_1_evidence_PR.pdf
+
 - Self-review:
 New files have been created and pushed to github tests still pass succesfully.
 
@@ -33,20 +37,26 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test:
 R1, R5, file:test_calculator function:test_divide_zero
+
 - Expected result and actual failure:
 should return "ERROR" for zero division test, Instead code fails due to ZeroDivisionError
+
 - Before/fix commits:
 6f873a0ab0b1a4a577b68a86330e9c8f2403f897,
 474403556aa9278506c83fd962e2c00b467d85b9
+
 - Failing/passing local runs:
 command:./check.sh,
 fail path:evidence/Issue_zero_divide.png,
 passing path:evidence/Fixed_zero_divide.png
+
 - Failing/passing CI runs:
 URL: https://github.com/Splatraw/calculator/pull/5,
 File: evidence/Stage_2_evidence_PR.pdf
+
 - CI diagnosis:
 Triggered by push on github
+
 - Cause and implementation fix:
 Added test for Zero division, then fixed code to check for zero division in calculator.py
 
@@ -54,13 +64,17 @@ Added test for Zero division, then fixed code to check for zero division in calc
 
 - Common check script:
 ./check.sh
+
 - Prerequisites and hook installation:
 Requires python3 with pytest installed.
+
 - Blocked commit attempt:
 evidence/hook_failing_commit.txt
+
 - Permitted commit after the fix:
 evidence/Hook_successful_commit.png
 hash: 904633619b1e31152b65bdff30aa88e9bbbe7b42
+
 - Hook limitations and independent CI checks:
 Hooks are not shared with clones due to not being tracked with Git.
 Independant CI checks ensures other contributers without a hook cannot commit faulty code.
@@ -71,10 +85,41 @@ commit attempt has no new commit hash; identify its base commit and changes.
 ## 4. Native and container batch runs
 
 - Native normal/mixed runs: [commands and saved output/diagnostic paths]
+python3 batch_runner.py data/normal.csv evidence/results_normal.csv
+output:
+row,status,result,error_code
+1,OK,5,
+2,OK,6,
+3,OK,-6,
+4,OK,3.5,
+5,OK,3.75,
+6,OK,-3.0,
+python3 batch_runner.py data/mixed.csv evidence/results_mixed.csv
+output:
+row,status,result,error_code
+1,OK,5,
+2,ERROR,,DIVISION_BY_ZERO
+3,OK,20,
+4,ERROR,,UNKNOWN_OPERATION
+5,ERROR,,INVALID_NUMBER
+6,OK,2.5,
+7,OK,3.25,
+8,ERROR,,INVALID_NUMBER
+
 - Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+build: docker build -t batch-calculator:v1 .
+run: docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/results:/app/results" batch-calculator:v1 data/normal.csv results/normal-results.csv
+
+- Input/output transfer:
+Input files are given to the Docker container using bind mounts, allowing access without keyboard input. result directory is mounted between container and computer so files do not need to be copied out of the container into the computer.
+
+- Mixed-run interpretation:
+success record: evidence/Docker_succeeded.png
+error record: evidence/Docker_errors.png
+
+- Python version and Docker environment:
+python 3.12-slim
+podman 4.9.3
 
 ## 5. Container checks in CI during development
 
