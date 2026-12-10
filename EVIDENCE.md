@@ -148,7 +148,7 @@ Updated .github/workflows/ci.yml to include testing the creation of a docker ima
 ## 6. Reproduction notes
 
 - Checkout tested during development:
-hash: 38a7a74dcdfabeb9e2ad9a3e5e9f8d99e88d4a12
+hash: b140b79d4c77296c677ce33cbed8ed8cec94aed9
 
 - Documented setup and commands tried:
 commands used to build and test the application:
