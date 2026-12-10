@@ -86,7 +86,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs:
 python3 batch_runner.py data/normal.csv evidence/results_normal.csv
 output:
 row,status,result,error_code
@@ -96,6 +96,7 @@ row,status,result,error_code
 4,OK,3.5,
 5,OK,3.75,
 6,OK,-3.0,
+
 python3 batch_runner.py data/mixed.csv evidence/results_mixed.csv
 output:
 row,status,result,error_code
@@ -108,7 +109,7 @@ row,status,result,error_code
 7,OK,3.25,
 8,ERROR,,INVALID_NUMBER
 
-- Container build/run commands and image tag: [README reference or commands]
+- Container build/run commands and image tag:
 build: docker build -t batch-calculator:v1 .
 run: docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/results:/app/results" batch-calculator:v1 data/normal.csv results/normal-results.csv
 
@@ -147,7 +148,7 @@ Updated .github/workflows/ci.yml to include testing the creation of a docker ima
 ## 6. Reproduction notes
 
 - Checkout tested during development:
-hash: 05598b7dee9fcd5de35b704435494fde08762017
+hash: 38a7a74dcdfabeb9e2ad9a3e5e9f8d99e88d4a12
 
 - Documented setup and commands tried:
 commands used to build and test the application:
@@ -158,7 +159,15 @@ commands used to build and test the application:
 5. Run pytest inside Docker container: docker run --rm --entrypoint pytest calculator -v
 README contains setup and execution instructions.
 
-- Outcome and any limitations: [your results]
+- Outcome and any limitations:
+Application succesfully passed tests locally on python and on docker, the automated tests checked the calculator's functions, input validation and errors.
+
+The Docker image successfully built and runs.
+
+The GitHub CI workflow also runs both the Python tests and Docker tests automatically when changes are pushed to the main branch or a pull request is created.
+
+Limitations of this program are as follows. Reproduction depends on having Python, Docker and the required dependencies installed. Docker also requires internet when downloading the image and dependencies for the first build.
+
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
