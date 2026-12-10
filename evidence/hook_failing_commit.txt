@@ -1,0 +1,64 @@
+(sccm-4910) rawlinan@infb081tch011:~/h-drive/src/SCCM4910/Coursework/calculator$ git commit -m "Added hook and batch calculator with testing"
+=== Calculator quality gate ===
+=================================================================== test session starts ===================================================================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/rawlinan/h-drive/src/SCCM4910/Coursework/calculator
+collected 18 items                                                                                                                                        
+
+test_batch_calculator.py::test_addition PASSED                                                                                                      [  5%]
+test_batch_calculator.py::test_subtraction PASSED                                                                                                   [ 11%]
+test_batch_calculator.py::test_multiplication PASSED                                                                                                [ 16%]
+test_batch_calculator.py::test_division PASSED                                                                                                      [ 22%]
+test_batch_calculator.py::test_negative_numbers PASSED                                                                                              [ 27%]
+test_batch_calculator.py::test_decimal_numbers PASSED                                                                                               [ 33%]
+test_batch_calculator.py::test_whitespace PASSED                                                                                                    [ 38%]
+test_batch_calculator.py::test_unknown_operation PASSED                                                                                             [ 44%]
+test_batch_calculator.py::test_invalid_number PASSED                                                                                                [ 50%]
+test_batch_calculator.py::test_divide_zero PASSED                                                                                                   [ 55%]
+test_batch_calculator.py::test_error_order PASSED                                                                                                   [ 61%]
+test_calculator.py::test_add FAILED                                                                                                                 [ 66%]
+test_calculator.py::test_divide PASSED                                                                                                              [ 72%]
+test_calculator.py::test_subtract PASSED                                                                                                            [ 77%]
+test_calculator.py::test_multiply PASSED                                                                                                            [ 83%]
+test_calculator.py::test_divide_uneven PASSED                                                                                                       [ 88%]
+test_calculator.py::test_circleArea PASSED                                                                                                          [ 94%]
+test_calculator.py::test_divide_zero PASSED                                                                                                         [100%]
+
+======================================================================== FAILURES =========================================================================
+________________________________________________________________________ test_add _________________________________________________________________________
+
+    def test_add():
+>       assert add(2, 3) == 1
+E       assert 5 == 1
+E        +  where 5 = add(2, 3)
+
+test_calculator.py:4: AssertionError
+================================================================= short test summary info =================================================================
+FAILED test_calculator.py::test_add - assert 5 == 1
+============================================================== 1 failed, 17 passed in 0.10s ===============================================================
+(sccm-4910) rawlinan@infb081tch011:~/h-drive/src/SCCM4910/Coursework/calculator$ git status
+On branch feature_branch
+Your branch is up-to-date with 'origin/feature_branch'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   EVIDENCE.md
+	modified:   README.md
+	modified:   batch_calculator.py
+	modified:   check.sh
+	new file:   evidence/Fixed_zero_divide.png
+	new file:   evidence/Issue_zero_divide.png
+	deleted:    evidence/Stage_2_evidence_PR..pdf
+	new file:   evidence/Stage_2_evidence_PR.pdf
+	new file:   results.csv
+	new file:   test_batch_calculator.py
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   test_calculator.py
+
+(sccm-4910) rawlinan@infb081tch011:~/h-drive/src/SCCM4910/Coursework/calculator$ 
+
+

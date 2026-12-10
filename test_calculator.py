@@ -22,3 +22,6 @@ def test_divide_uneven():
 
 def test_circleArea():
     assert CircleArea(-4) == "Error"
+
+def test_divide_zero():
+    assert divide(5,0) == "Error"

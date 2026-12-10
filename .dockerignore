@@ -1,0 +1,30 @@
+# Git metadata
+.git/
+.gitignore
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Testing caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Generated evidence and results
+evidence/
+results/
+
+# Temporary files
+*.log
+*.tmp
+
+# IDE files
+.vscode/
+.idea/
