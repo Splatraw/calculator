@@ -24,7 +24,7 @@ calculator.py, test_calculator.py, README.md, check.sh
 
 - Feature branch and PR: name:
 feature_branch
-URL : https://github.com/Splatraw/calculator/tree/feature_branch
+URL: https://github.com/Splatraw/calculator/tree/feature_branch
 PR file: evidence/Stage_1_evidence_PR.pdf
 
 - Self-review:
@@ -36,14 +36,16 @@ Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test:
-R1, R5, file:test_calculator function:test_divide_zero
+R1, R5
+file:test_calculator
+function:test_divide_zero
 
 - Expected result and actual failure:
 should return "ERROR" for zero division test, Instead code fails due to ZeroDivisionError
 
 - Before/fix commits:
-6f873a0ab0b1a4a577b68a86330e9c8f2403f897,
-474403556aa9278506c83fd962e2c00b467d85b9
+hash: 6f873a0ab0b1a4a577b68a86330e9c8f2403f897,
+hash: 474403556aa9278506c83fd962e2c00b467d85b9
 
 - Failing/passing local runs:
 command:./check.sh,
@@ -134,7 +136,7 @@ build: docker build -t calculator .
 run image: docker run --rm --entrypoint pytest calculator -v
 Running image with smoke_test: evidence/Smoke_test_Docker_image.png
 
-- Smoke fixture and expected-output check: [paths and what is asserted]
+- Smoke fixture and expected-output check:
 The smoke test uses pytest to check the calculator functions can calculate multiple inputs simultaneously. The tests call process_calculation() with different inputs and compare the returned results against the expected outputs.
 
 - Failure handling:
@@ -144,8 +146,18 @@ Updated .github/workflows/ci.yml to include testing the creation of a docker ima
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
+- Checkout tested during development:
+hash: 05598b7dee9fcd5de35b704435494fde08762017
+
+- Documented setup and commands tried:
+commands used to build and test the application:
+1. Install dependencies: python -m pip install -r requirements-dev.txt
+2. Run the Python tests: python3 -m pytest -v
+3. Build Docker image: docker build -t calculator .
+4. Run inside Docker: docker run --rm calculator
+5. Run pytest inside Docker container: docker run --rm --entrypoint pytest calculator -v
+README contains setup and execution instructions.
+
 - Outcome and any limitations: [your results]
 
 The final fresh checkout must test the declared release commit. Record its
