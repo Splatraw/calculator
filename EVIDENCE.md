@@ -23,8 +23,8 @@ b12a8644876cc3417899586daa258bd6c9656c0f
 calculator.py, test_calculator.py, README.md, check.sh
 
 - Feature branch and PR: name:
-feature_branch,
-URL : https://github.com/Splatraw/calculator/tree/feature_branch,
+feature_branch
+URL : https://github.com/Splatraw/calculator/tree/feature_branch
 PR file: evidence/Stage_1_evidence_PR.pdf
 
 - Self-review:
@@ -123,10 +123,24 @@ podman 4.9.3
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
+- Checked-out source commit and CI run:
+hash:83c320dc3e262b870bc85334c8cc8f2d5d26abbb
+evidence/Docker_commit.pdf
+
+- Test gate, image build and smoke-test outcomes:
+smoke test: evidence/Smoke_test_pass.png
+Adjusted docker file to include pytest and test files. The docker file still works if running with past tests.
+build: docker build -t calculator .
+run image: docker run --rm --entrypoint pytest calculator -v
+Running image with smoke_test: evidence/Smoke_test_Docker_image.png
+
 - Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+The smoke test uses pytest to check the calculator functions can calculate multiple inputs simultaneously. The tests call process_calculation() with different inputs and compare the returned results against the expected outputs.
+
+- Failure handling:
+Updated docker file again to include stage which checks if tests are passed before creating image.
+evidence: evidence/Docker_testing_before_image_creation.png
+Updated .github/workflows/ci.yml to include testing the creation of a docker image, preventing pushing to main (Failing CI) if failed creation.
 
 ## 6. Reproduction notes
 
