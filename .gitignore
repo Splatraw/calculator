@@ -5,3 +5,4 @@ keep-demo.txt
 password.txt
 .venv/
 .pytest_cache/
+watch_deployment.py
